@@ -11,28 +11,24 @@ type ACCORDION_PROP = {
 }
 
 const Accodian = ({data}: ACCORDION_PROP) => {
-   const [selectedId, setSelectedId] = useState<number | null>(
-  data[0]?.id ?? null
-);
+   const [selectedId, setSelectedId] = useState<number[]>([]);
 
     const handleAccordion = (id: number) => {
-        setSelectedId((prev) => prev === id ? null : id);
-
+        // setSelectedId((prev) => prev === id ? null : id);
+        setSelectedId((prev) => prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id])
     }
+
   return (
     <div>
-        
         {
             data.map((ele) => 
-                
                 <div key={ele.id}>
-                    <button className="acc-title" onClick={() => handleAccordion(ele.id)}>
+                    <button className="acc-title" onClick={() => handleAccordion(ele.id)} aria-expanded={selectedId.includes(ele.id)}>
                         {ele.title}
                     </button>
-                   {selectedId === ele.id &&  <div className="acc-content">
+                   {selectedId.includes(ele.id) &&  <div className="acc-content">
                         {ele.content}
                     </div>}
-
                 </div>
             
             )

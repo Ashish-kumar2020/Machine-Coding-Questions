@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 type MODAL_PROP = {
   isModalOpen: boolean;
   onClose: () => void;
+
 };
 
 const Modal = ({ isModalOpen, onClose }: MODAL_PROP) => {

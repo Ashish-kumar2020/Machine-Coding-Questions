@@ -5,7 +5,6 @@ type FETCH_API_PROP = {
   url: string;
 };
 
-const useFetchAPI = <T,>({ url }: FETCH_API_PROP) => {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
